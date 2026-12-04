@@ -1,7 +1,5 @@
-import mongoose from "mongoose";
+import { connectMongo, disconnectMongo } from "../db/mongo.js";
 import Post from "./post.model.js";
-
-const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/blog";
 
 async function createPost(data) {
   return Post.create(data);
@@ -23,8 +21,7 @@ async function deletePost(id) {
 }
 
 async function main() {
-  await mongoose.connect(MONGO_URI);
-  console.log("Connected to MongoDB");
+  await connectMongo();
 
   const post = await createPost({
     title: "My first post",
@@ -64,4 +61,4 @@ async function main() {
 
 main()
   .catch((err) => console.log("Error:", err.message))
-  .finally(() => mongoose.disconnect());
+  .finally(() => disconnectMongo());
