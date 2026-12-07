@@ -1,5 +1,5 @@
 import { connectMongo, disconnectMongo } from "../db/mongo.js";
-import Post from "./post.model.js";
+import Post from "../models/post.model.js";
 
 async function createPost(data) {
   return Post.create(data);
@@ -11,13 +11,13 @@ async function getPostById(id) {
 
 async function updatePost(id, data) {
   return Post.findByIdAndUpdate(id, data, {
-    returnDocument: "after", // return the updated post, not the old one
-    runValidators: true, // validators don't run on updates by default
+    returnDocument: "after", 
+    runValidators: true, 
   });
 }
 
 async function deletePost(id) {
-  return Post.findByIdAndDelete(id); // returns the deleted post (or null)
+  return Post.findByIdAndDelete(id); 
 }
 
 async function main() {
@@ -42,14 +42,12 @@ async function main() {
   await deletePost(post._id);
   console.log("After delete:", await getPostById(post._id)); 
 
-  // validation: title too short, content missing
   try {
     await createPost({ title: "Hi", author: "Bob" });
   } catch (err) {
     console.log("Create validation error:", err.message);
   }
 
-  // validation on update: status not in enum
   const post2 = await createPost({ title: "Another post", content: "Text", author: "Bob" });
   try {
     await updatePost(post2._id, { status: "archived" });

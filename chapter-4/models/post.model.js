@@ -27,9 +27,16 @@ const postSchema = new mongoose.Schema(
       min: [0, "Likes can't be negative"],
       default: 0,
     },
+    slug: {
+      type: String,
+    },
   },
   { timestamps: true }
 );
+
+postSchema.pre("save", function () {
+  this.slug = this.title.toLowerCase().replaceAll(" ", "-");
+});
 
 const Post = mongoose.model("Post", postSchema);
 
