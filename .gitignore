@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# environment variables (secrets like DATABASE_URL, MONGO_URI)
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
