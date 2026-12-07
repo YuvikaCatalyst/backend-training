@@ -1,10 +1,8 @@
 import pg from "pg";
+import { DATABASE_URL } from "./config.js";
 
 const { Pool } = pg;
 
-const pool = new Pool({
-  connectionString:
-    process.env.DATABASE_URL || "postgres://postgres:root123@localhost:5432/blog",
-});
+const pool = new Pool({ connectionString: DATABASE_URL });
 
 export default pool;

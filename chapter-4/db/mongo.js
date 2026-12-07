@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/blog";
+import { MONGO_URI } from "./config.js";
 
 export async function connectMongo() {
   await mongoose.connect(MONGO_URI);
