@@ -1,0 +1,46 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  name      String    @db.VarChar(100)
+  email     String    @unique @db.VarChar(255)
+  createdAt DateTime? @default(dbgenerated("now()")) @map("created_at") @db.Timestamp(6)
+  posts     Post[]
+  comments  Comment[]
+
+  @@map("users")
+}
+
+model Post {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @map("user_id")
+  title     String    @db.VarChar(255)
+  content   String?
+  status    String    @default("draft") @db.VarChar(20)
+  createdAt DateTime? @default(dbgenerated("now()")) @map("created_at") @db.Timestamp(6)
+  author    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comments  Comment[]
+
+  @@index([userId], map: "idx_posts_user_id")
+  @@map("posts")
+}
+
+model Comment {
+  id        Int       @id @default(autoincrement())
+  postId    Int       @map("post_id")
+  userId    Int?      @map("user_id")
+  content   String
+  createdAt DateTime? @default(dbgenerated("now()")) @map("created_at") @db.Timestamp(6)
+  post      Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([postId], map: "idx_comments_post_id")
+  @@map("comments")
+}
