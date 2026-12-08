@@ -1,7 +1,7 @@
 import express from "express";
 import prisma from "../../shared/db/prisma.js";
-import AppError from "./AppError.js";
-import { createPostSchema, updatePostSchema } from "./posts.schema.js";
+import AppError from "../common/AppError.js";
+import { createPostSchema, updatePostSchema } from "../common/posts.schema.js";
 
 const router = express.Router();
 
