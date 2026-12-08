@@ -16,9 +16,15 @@ export async function createTables() {
       user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       title VARCHAR(255) NOT NULL,
       content TEXT,
+      status VARCHAR(20) NOT NULL DEFAULT 'draft',
       created_at TIMESTAMP DEFAULT NOW()
     )
   `);
+
+  // added in chapter 5 (task 5c): adds the column to tables created before it existed
+  await pool.query(
+    `ALTER TABLE posts ADD COLUMN IF NOT EXISTS status VARCHAR(20) NOT NULL DEFAULT 'draft'`
+  );
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS comments (

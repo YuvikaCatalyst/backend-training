@@ -23,6 +23,7 @@ model Post {
   userId    Int       @map("user_id")
   title     String    @db.VarChar(255)
   content   String?
+  status    String    @default("draft") @db.VarChar(20)
   createdAt DateTime? @default(dbgenerated("now()")) @map("created_at") @db.Timestamp(6)
   author    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   comments  Comment[]
