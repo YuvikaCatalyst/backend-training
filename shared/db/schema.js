@@ -30,8 +30,6 @@ export async function createTables() {
     )
   `);
 
-  // Postgres indexes PRIMARY KEY and UNIQUE columns automatically,
-  // but not foreign keys. We filter/join on these, so index them.
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_posts_user_id ON posts(user_id)`);
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_comments_post_id ON comments(post_id)`);
 }

@@ -1,4 +1,4 @@
-import prisma from "../db/prisma.js";
+import prisma from "../../shared/db/prisma.js";
 
 async function getPostsWithAuthorAndCommentCount() {
   return prisma.post.findMany({

@@ -1,6 +1,6 @@
-import pool from "../db/postgres.js";
-import { createTables } from "../db/schema.js";
-import { createUser, createPost, createComment } from "../db/blog.queries.js";
+import pool from "../../shared/db/postgres.js";
+import { createTables } from "../../shared/db/schema.js";
+import { createUser, createPost, createComment } from "../../shared/db/blog.queries.js";
 
 async function getPostsByUser(userId) {
   const result = await pool.query(

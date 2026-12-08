@@ -1,5 +1,3 @@
-// Models for the blog tables created in tasks 4a-4e.
-// @@map / @map link the Prisma names to the real table/column names.
 
 generator client {
   provider = "prisma-client-js"

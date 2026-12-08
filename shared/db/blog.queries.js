@@ -1,8 +1,5 @@
 import pool from "./postgres.js";
 
-// `db` defaults to the pool. Inside a transaction, pass the transaction's
-// client instead so every query runs on that same connection.
-
 export async function createUser(name, email, db = pool) {
   const result = await db.query(
     "INSERT INTO users (name, email) VALUES ($1, $2) RETURNING *",

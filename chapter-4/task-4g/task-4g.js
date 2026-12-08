@@ -1,5 +1,5 @@
-import { connectMongo, disconnectMongo } from "../db/mongo.js";
-import Post from "../models/post.model.js";
+import { connectMongo, disconnectMongo } from "../../shared/db/mongo.js";
+import Post from "../../shared/models/post.model.js";
 
 async function main() {
   await connectMongo();
